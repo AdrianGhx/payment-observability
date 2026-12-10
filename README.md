@@ -105,6 +105,7 @@ docker logs payment-observability-payments-1 2>/dev/null | grep "<request_id>" |
 - **Small samples lie**: with 30 requests the observed error rate varied between 0% and 8%; with ~10,000 requests it converged to exactly 5%. Alerts on error rate need a time window and a minimum amount of traffic.
 - **Windowed queries lag**: panels using `rate(...[5m])` keep showing latency and error rate for 5 minutes after traffic stops. Latency and error panels should always be read together with request rate.
 - **`localhost` is ambiguous in containers**: a healthcheck using `localhost` resolved to IPv6 while VictoriaMetrics listened on IPv4 only. Healthchecks use `127.0.0.1` explicitly.
+- **Volumes hide state**: the Grafana volume grew to 779 MB, while Grafana's own database was 1.6 MB. The rest were plugins, including a datasource plugin shipping backend binaries for 9 OS/architecture combinations. Controlled experiments (clean Grafana, Grafana with only our provisioning) showed our configuration does not install it, so it was leftover state from manual use. Checking `du` on volumes is part of capacity planning, and volumes should not be trusted as reproducible.
 
 ## Repository structure
 
