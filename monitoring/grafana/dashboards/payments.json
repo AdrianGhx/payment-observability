@@ -41,7 +41,8 @@
             "uid": "victoriametrics"
           },
           "expr": "sum(rate(http_requests_total{job=\"payments\", endpoint!=\"/health\"}[1m])) by (endpoint, status) default 0",
-          "legendFormat": "{{endpoint}} {{status}}"
+          "legendFormat": "{{endpoint}} {{status}}",
+          "editorMode": "code"
         }
       ]
     },
@@ -74,7 +75,8 @@
             "uid": "victoriametrics"
           },
           "expr": "100 * sum(rate(payments_total{status=\"failed\"}[5m])) / sum(rate(payments_total[5m]))",
-          "legendFormat": "error rate"
+          "legendFormat": "error rate",
+          "editorMode": "code"
         }
       ]
     },
@@ -107,7 +109,8 @@
             "uid": "victoriametrics"
           },
           "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{endpoint=\"/payments\", method=\"POST\"}[5m])) by (le))",
-          "legendFormat": "p95"
+          "legendFormat": "p95",
+          "editorMode": "code"
         },
         {
           "refId": "B",
@@ -116,7 +119,8 @@
             "uid": "victoriametrics"
           },
           "expr": "histogram_quantile(0.50, sum(rate(http_request_duration_seconds_bucket{endpoint=\"/payments\", method=\"POST\"}[5m])) by (le))",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "editorMode": "code"
         }
       ]
     },
@@ -149,7 +153,8 @@
             "uid": "victoriametrics"
           },
           "expr": "sum(payments_in_progress{job=\"payments\"})",
-          "legendFormat": "in progress"
+          "legendFormat": "in progress",
+          "editorMode": "code"
         }
       ]
     }
