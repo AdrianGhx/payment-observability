@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import random
 import time
 import uuid
@@ -24,7 +25,7 @@ logger = logging.getLogger("payments")
 
 app = FastAPI(title="Payments Service", version="0.1.0")
 
-FAILURE_RATE = 0.05
+FAILURE_RATE = float(os.getenv("FAILURE_RATE", "0.05"))
 payments_db: dict[str, dict] = {}
 
 

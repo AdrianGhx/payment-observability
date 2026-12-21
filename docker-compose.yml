@@ -5,6 +5,8 @@ services:
     build: ./services/payments
     image: payments:0.1.0
     pull_policy: build
+    environment:
+      FAILURE_RATE: ${FAILURE_RATE:-0.05}
     ports:
       - "127.0.0.1:8000:8000"
     restart: unless-stopped
