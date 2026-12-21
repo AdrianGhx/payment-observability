@@ -1,0 +1,11 @@
+groups:
+  - name: payments
+    rules:
+      - alert: PaymentsDown
+        expr: up{job="payments"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Payments service is down"
+          description: "vmagent cannot scrape {{ $labels.instance }} (job {{ $labels.job }}) for more than 1 minute."
