@@ -9,3 +9,19 @@ groups:
         annotations:
           summary: "Payments service is down"
           description: "vmagent cannot scrape {{ $labels.instance }} (job {{ $labels.job }}) for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(payments_total{status="failed"}[5m]))
+            /
+            sum(rate(payments_total[5m]))
+          ) * 100 > 10
+          and
+          sum(rate(payments_total[5m])) * 60 > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Payment error rate above 10%"
+          description: '{{ printf "%.1f" $value }}% of payments failed over the last 5 minutes (normal is about 5%).'
