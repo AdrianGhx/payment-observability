@@ -53,6 +53,7 @@ services:
       - "-datasource.url=http://victoriametrics:8428"
       - "-notifier.url=http://alertmanager:9093"
       - "-evaluationInterval=15s"
+      - "-external.url=http://127.0.0.1:8880"
     volumes:
       - ./monitoring/vmalert:/etc/vmalert:ro
     ports:
